@@ -14,6 +14,13 @@ def init():
 init()
 @app.route('/')
 def home():return send_from_directory(BASE_DIR,'index.html')
+
+# Serve frontend assets from the project root
+@app.route('/style.css')
+def stylesheet():return send_from_directory(BASE_DIR,'style.css',mimetype='text/css')
+
+@app.route('/game.js')
+def game_script():return send_from_directory(BASE_DIR,'game.js',mimetype='application/javascript')
 @app.route('/api/login/start',methods=['POST'])
 def login_start():
  code=secrets.token_urlsafe(8);c=conn();c.execute('INSERT INTO codes(code,tg_id,created,approved) VALUES(?,?,?,0)',(code,None,time.time()));c.commit();c.close()
